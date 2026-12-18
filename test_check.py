@@ -19,6 +19,13 @@ def cli(*args):
 
 
 class Mechanics(unittest.TestCase):
+    def test_abbreviation_boundary(self):
+        for token in ("e.g.", "I.E.", "Mr.", "Ms.", "Mrs.", "Dr.", "Prof."):
+            with self.subTest(token=token):
+                phrase = f"x {token} Y."
+                self.assertEqual(statements(phrase + " Z."), [phrase, "Z."])
+                self.assertEqual(check(phrase, "Y.")[0]["verdict"], "unsupported")
+
     def test_boundaries(self):
         self.assertEqual(statements("• x. y;z\n- 1.2"), ["x.", "y;z\n1.2"])
 

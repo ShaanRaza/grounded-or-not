@@ -10,6 +10,11 @@ def key(text):
     return " ".join(normalized.removesuffix(".").split())
 
 
+# Each lookbehind groups abbreviations of the same length.
+BOUNDARY = re.compile(
+    r"(?<=[.!?])(?<!\b(?:Mr|Ms|Dr)\.)(?<!\b(?:e\.g|i\.e|Mrs)\.)(?<!\bProf\.)\s+",
+    re.IGNORECASE,
+)
 LIST_PREFIX = re.compile(r"^[ \t]*(?:[-*•]|\d+[.)])[ \t]+", re.MULTILINE)
 
 
@@ -25,7 +30,7 @@ def statements(text, *, reference=False):
     else:
         text = LIST_PREFIX.sub("", text)
     result = []
-    for part in re.split(r"(?<=[.!?])\s+", text):
+    for part in BOUNDARY.split(text):
         item = part.strip()
         if any(c.isalnum() for c in item):
             result.append(item)

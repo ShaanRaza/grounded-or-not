@@ -35,7 +35,10 @@ original characters. The example runner reads UTF-8 and decodes CLI output as UT
 
 Unsupported means no match was found. Paraphrases, capitalization differences
 and equivalent quantities can be missed. Compound sentences and unpunctuated
-lists may receive one verdict. Abbreviations may cause false boundaries.
+lists may receive one verdict. The splitter ignores periods ending e.g.,
+i.e., Mr., Ms., Mrs., Dr. and Prof. regardless of case. If one ends a real
+sentence, the next sentence may be merged with it and valid support missed.
+Other abbreviations may still cause false boundaries.
 Separate sentences may limit or contradict a matching passage. Review those
 relationships manually.
 
