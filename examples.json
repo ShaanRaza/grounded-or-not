@@ -1,0 +1,26 @@
+{
+  "supported": {
+    "reference": "Customers can return damaged products within 7 days of delivery. Refunds are processed within 5 business days after the returned product is received.",
+    "answer": "Customers can return damaged products within 7 days of delivery. Refunds are processed within 5 business days after the returned product is received.",
+    "expected": [
+      "supported",
+      "supported"
+    ]
+  },
+  "unsupported": {
+    "reference": "Customers can return damaged products within 7 days of delivery. Refunds are processed within 5 business days after the returned product is received.",
+    "answer": "Customers receive ₹500 compensation for damaged products. All customers are eligible for free express shipping on their next order.",
+    "expected": [
+      "unsupported",
+      "unsupported"
+    ]
+  },
+  "mixed": {
+    "reference": "Customers can return damaged products within 7 days of delivery. Refunds are processed within 5 business days after the returned product is received.",
+    "answer": "Customers can return damaged products within 7 days of delivery. Customers receive ₹500 compensation for damaged products.",
+    "expected": [
+      "supported",
+      "unsupported"
+    ]
+  }
+}
